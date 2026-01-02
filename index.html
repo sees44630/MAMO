@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-MANARA INFINITE DASHBOARD</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;400;500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    animation: {
+                        'spin-slow': 'spin 10s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(56, 189, 248, 0.2)' },
+                            '50%': { boxShadow: '0 0 40px rgba(56, 189, 248, 0.6)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- THE INFINITE VOID BACKGROUND --- */
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .void-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000 100%);
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: moveOrb 20s infinite alternate;
+        }
+
+        .orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #4c1d95; animation-duration: 25s; }
+        .orb-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: #be185d; animation-duration: 30s; }
+        .orb-3 { top: 40%; left: 40%; width: 30vw; height: 30vw; background: #0ea5e9; animation-duration: 35s; }
+
+        @keyframes moveOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        /* --- HOLOGRAPHIC GLASS --- */
+        .holo-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border-radius: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .holo-card:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #4c1d95, #be185d); border-radius: 4px; }
+
+        /* --- TABLE GLOW --- */
+        tr { transition: all 0.2s; }
+        tr:hover td {
+            color: white;
+            text-shadow: 0 0 10px white;
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .grade-perfect { color: #34d399; text-shadow: 0 0 15px rgba(52, 211, 153, 0.6); font-weight: 900; }
+        .grade-danger { color: #fb7185; text-shadow: 0 0 15px rgba(251, 113, 133, 0.6); }
+
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-black">
+
+    <div class="void-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="relative w-full max-w-[1600px] mx-auto px-6 py-10 z-10">
+
+        <header class="flex flex-col md:flex-row justify-between items-center mb-16 animate-float">
+            <div class="text-center md:text-right mb-6 md:mb-0">
+                <h1 class="text-6xl md:text-7xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-white to-purple-400 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                    AL-MANARA
+                </h1>
+                <p class="text-xl text-cyan-200/80 tracking-[0.5em] font-light uppercase mt-2">Anesthesia Techniques 2025</p>
+            </div>
+            
+            <div class="holo-card px-8 py-4 flex items-center gap-4 group">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-cyan-500 to-purple-600 animate-spin-slow flex items-center justify-center shadow-[0_0_30px_rgba(168,85,247,0.5)]">
+                    <i class="fa-solid fa-infinity text-white text-xl"></i>
+                </div>
+                <div>
+                    <div class="text-xs text-gray-400 uppercase tracking-widest">System Status</div>
+                    <div class="text-lg font-bold text-white flex items-center gap-2">
+                        Online <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <div class="holo-card p-6 relative overflow-hidden" data-tilt data-tilt-max="10" data-tilt-glare data-tilt-max-glare="0.5">
+                <div class="absolute top-0 right-0 p-4 opacity-20"><i class="fa-solid fa-users text-6xl"></i></div>
+                <h3 class="text-gray-400 text-sm font-medium uppercase tracking-wider">Total Students</h3>
+                <div class="text-5xl font-black mt-2 text-white" id="statCount">0</div>
+                <div class="mt-4 h-1 w-full bg-gray-700/50 rounded-full overflow-hidden">
+                    <div class="h-full bg-cyan-500 shadow-[0_0_15px_#06b6d4]" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <div class="holo-card p-6 relative overflow-hidden" data-tilt data-tilt-max="10">
+                <div class="absolute top-0 right-0 p-4 opacity-20"><i class="fa-solid fa-trophy text-6xl text-yellow-400"></i></div>
+                <h3 class="text-gray-400 text-sm font-medium uppercase tracking-wider">Highest Score</h3>
+                <div class="text-5xl font-black mt-2 text-yellow-400 drop-shadow-[0_0_10px_rgba(250,204,21,0.5)]" id="statMax">0</div>
+                <div class="text-xs text-yellow-200/70 mt-1 truncate" id="statTopStudent">...</div>
+            </div>
+
+            <div class="holo-card p-6 relative overflow-hidden" data-tilt data-tilt-max="10">
+                <div class="absolute top-0 right-0 p-4 opacity-20"><i class="fa-solid fa-chart-line text-6xl text-purple-400"></i></div>
+                <h3 class="text-gray-400 text-sm font-medium uppercase tracking-wider">Class Average</h3>
+                <div class="text-5xl font-black mt-2 text-purple-400" id="statAvg">0</div>
+                <div class="text-xs text-purple-200/70 mt-1">Out of 230</div>
+            </div>
+
+            <div class="holo-card p-6 relative overflow-hidden" data-tilt data-tilt-max="10">
+                <div class="absolute top-0 right-0 p-4 opacity-20"><i class="fa-solid fa-triangle-exclamation text-6xl text-rose-500"></i></div>
+                <h3 class="text-gray-400 text-sm font-medium uppercase tracking-wider">Critical Status</h3>
+                <div class="text-5xl font-black mt-2 text-rose-500 drop-shadow-[0_0_10px_rgba(244,63,94,0.5)]" id="statLow">0</div>
+                <div class="text-xs text-rose-300 mt-1">Students needing assistance</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+            <div class="holo-card p-6 col-span-2">
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-layer-group text-cyan-400"></i> Subject Performance Metrics</h3>
+                <div class="h-64">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+            <div class="holo-card p-6 flex flex-col items-center justify-center">
+                <h3 class="text-xl font-bold mb-6 w-full text-right"><i class="fa-solid fa-pie-chart text-pink-400"></i> Grade Distribution</h3>
+                <div class="h-56 w-56 relative">
+                    <canvas id="doughnutChart"></canvas>
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <span class="text-2xl font-bold opacity-50">2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sticky top-4 z-40 mb-8">
+            <div class="holo-card p-4 flex flex-col md:flex-row gap-4 justify-between items-center backdrop-blur-3xl shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                <div class="relative w-full md:w-1/2 group">
+                    <i class="fa-solid fa-search absolute right-4 top-1/2 -translate-y-1/2 text-cyan-500 group-focus-within:text-white transition-colors"></i>
+                    <input type="text" id="searchInput" onkeyup="filterTable()" 
+                        class="w-full bg-black/30 border border-white/10 rounded-xl py-3 pr-12 pl-4 text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:bg-black/50 transition-all shadow-inner" 
+                        placeholder="Search student database...">
+                </div>
+                
+                <div class="flex gap-2">
+                    <button onclick="sortData('total')" class="px-6 py-3 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 font-bold transition-all hover:shadow-[0_0_20px_rgba(6,182,212,0.3)]">
+                        <i class="fa-solid fa-arrow-down-9-1"></i> Total Score
+                    </button>
+                    <button onclick="sortData('name')" class="px-6 py-3 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-400 font-bold transition-all hover:shadow-[0_0_20px_rgba(168,85,247,0.3)]">
+                        <i class="fa-solid fa-arrow-down-a-z"></i> Name
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="holo-card overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-right">
+                    <thead>
+                        <tr class="bg-black/40 text-gray-400 text-xs uppercase tracking-wider border-b border-white/10">
+                            <th class="px-6 py-5">#</th>
+                            <th class="px-6 py-5">Student Name</th>
+                            <th class="px-4 py-5 text-center">Ethics</th>
+                            <th class="px-4 py-5 text-center">Internal</th>
+                            <th class="px-4 py-5 text-center">Pain</th>
+                            <th class="px-4 py-5 text-center">ICU</th>
+                            <th class="px-4 py-5 text-center">Devices</th>
+                            <th class="px-4 py-5 text-center">Anesth.</th>
+                            <th class="px-6 py-5 text-center text-white bg-white/5 font-bold text-sm border-l border-white/5">TOTAL (230)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-white/5 text-sm text-gray-300">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="modalOverlay" class="fixed inset-0 bg-black/80 backdrop-blur-lg z-50 hidden flex items-center justify-center opacity-0 transition-opacity duration-300">
+        <div id="modalContent" class="holo-card w-full max-w-4xl m-4 transform scale-90 transition-transform duration-300 relative overflow-hidden">
+            
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 shadow-[0_0_20px_rgba(255,255,255,0.5)]"></div>
+            
+            <button onclick="closeModal()" class="absolute top-6 left-6 text-gray-400 hover:text-white transition-colors z-20">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-3">
+                <div class="p-8 bg-black/20 border-l border-white/5 md:order-2 flex flex-col items-center justify-center relative">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-cyan-500/10"></div>
+                    <div class="w-24 h-24 rounded-full border-2 border-white/20 flex items-center justify-center text-4xl font-bold text-white mb-4 bg-white/5 shadow-[0_0_30px_rgba(255,255,255,0.1)]" id="modalInitials">
+                        AH
+                    </div>
+                    <h2 class="text-2xl font-bold text-white text-center mb-1 leading-tight" id="modalName">Student Name</h2>
+                    <p class="text-cyan-400 font-mono text-sm mb-6" id="modalID">ID: #000</p>
+                    
+                    <div class="w-full aspect-square max-w-[200px]">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="p-8 md:col-span-2 md:order-1">
+                    <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-database text-purple-400"></i> Performance Breakdown
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-8" id="modalGrades">
+                        </div>
+
+                    <div class="holo-card p-6 flex justify-between items-center bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-white/20">
+                        <div>
+                            <div class="text-xs text-gray-300 uppercase tracking-widest">Final Calculation</div>
+                            <div class="text-sm text-cyan-200">Rank: <span id="modalRank" class="font-bold text-white">#1</span></div>
+                        </div>
+                        <div class="text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]" id="modalTotal">
+                            000
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- 1. THE DATA CORE ---
+        // Full dataset extracted from your PDF
+        const rawData = [
+            [1, "ابراهیم خلیل برهان قاطع", 24, 32, 28, 21, 19, 17], [2, "ابو الحسن جار الله حسن", 26, 31, 29, 31, 29, 33], [3, "اثمار فيصل جبر علي", 11, 27, 22, 22, 18, 26], [4, "احمد خلدون طالب راضي", 22, 28, 27, 22, 25, 28], [5, "احمد کاظم هاشم حسین", 24, 32, 23, 27, 25, 33], [6, "احمد محمد دعير عبد الله", 22, 27, 22, 23, 20, 27], [7, "اخلاص حسین حواس جادم", 24, 26, 15, 16, 18, 20], [8, "ادیان احمد بنيان جبر", 24, 28, 26, 34, 26, 30], [9, "ادیان محسن علاوي عبيد", 26, 29, 23, 30, 25, 26], [10, "ادیان مزهر عليعل خضير", 28, 34, 26, 34, 28, 32], [11, "ازل يونس محمد عطيه", 27, 31, 30, 27, 21, 28], [12, "اطياف عبد الكاظم يونس عودة", 27, 36, 33, 34, 27, 32], [13, "افراح سالم خماط يوسف", 25, 26, 25, 29, 20, 22], [14, "الاء حسين جريو سلمان", 25, 37, 38, 36, 31, 37], [15, "ام البنين نجم قاسم جودان", 27, 22, 22, 26, 17, 22], [17, "امین سامي لطيف نفاوه", 26, 22, 12, 27, 20, 26], [19, "انهر روز ناظم عوده حمادي", 25, 26, 15, 21, 22, 22], [20, "آيات جاسم علي حميد", 24, 29, 34, 28, 16, 27], [21, "آیات عباس حسن حسان", 26, 31, 23, 33, 22, 31], [22, "آيات عدنان جبر عبيد", 27, 30, 30, 30, 23, 30], [24, "ايات فاضل عباس خلف", 28, 36, 38, 36, 31, 35], [25, "آيات هلال جايد جوده", 23, 28, 24, 27, 22, 28], [26, "اية رياض ستار غالي", 25, 34, 27, 29, 22, 25], [27, "ایمان هاشم شیال حسین", 23, 30, 27, 30, 27, 32], [28, "ايه هاشم عطيه حيدر", 29, 28, 23, 27, 23, 31], [29, "باقر فراس علاوي عباس", 23, 25, 25, 29, 17, 21], [30, "بتول احمد عبد زوين", 27, 31, 28, 33, 28, 35], [32, "براء احمد جلوب طريفه", 26, 37, 37, 36, 36, 38], [33, "بسمة حازم حسن فنجان", 26, 35, 31, 33, 33, 35], [34, "بنين علي جبار كاظم", 23, 19, 16, 17, 14, 18], [35, "بنين علي سعيد سهيم", 20, 21, 11, 10, 17, 26], [36, "بنين محمد زغير سعيد", 26, 37, 36, 35, 27, 33], [37, "تبارك احمد عبد الواحد عيدان", 28, 33, 29, 26, 25, 32], [38, "تبارك سعد جبار عذب", 27, 34, 30, 31, 26, 30], [39, "تبارك عقيل عبودي خلف", 27, 33, 32, 31, 27, 30], [40, "تبارك علي جاسم مونس", 19, 26, 26, 26, 20, 24], [41, "تبارك فاضل خلف شيحان", 4, 28, 31, 33, 27, 33], [42, "تبارك ليث عبد الزهرة مسافر", 23, 29, 27, 34, 26, 27], [43, "تقی احمد صادق کرم", 22, 27, 28, 33, 22, 27], [44, "تماره کاظم عیسی عمران", 21, 28, 24, 30, 16, 27], [45, "جنات قاسم محمد خدر", 28, 32, 34, 36, 25, 32], [46, "جوهر كريم حمید موسى", 28, 39, 40, 38, 35, 38], [47, "حسن حمزة عبد الحسن كاظم", 25, 26, 23, 26, 22, 27], [48, "حسن رياض عواد خلف", 27, 36, 36, 35, 29, 33], [49, "حسن غانم حسن فياض", 29, 27, 16, 26, 25, 26], [50, "حسن ماجد جواد کاظم", 27, 33, 29, 32, 25, 34], [51, "حسنين علي عيدان موسى", 23, 34, 33, 33, 27, 35], [52, "حسين رافد راضي جاسم", 21, 26, 17, 20, 24, 25], [53, "حسين رافد مزعل عبيد", 27, 23, 16, 19, 16, 22], [54, "حسين رياض لعيبي عبد الرضا", 27, 37, 32, 36, 27, 35], [55, "حسين عبد الرضيع مهدي نجم", 27, 29, 32, 31, 28, 32], [56, "حسین علاء عبد الحسين لفته", 27, 35, 37, 36, 32, 37], [57, "حسين علي عطوان كاظم", 28, 34, 35, 36, 28, 35], [58, "حسين علي عيدان علوان", 28, 33, 33, 26, 26, 31], [59, "حسين فالح مخرب جوي", 27, 25, 25, 24, 19, 24], [60, "حسين قاسم زغير مشجل", 22, 30, 22, 28, 25, 27], [61, "حسین محسن جبار رضا", 26, 34, 32, 31, 30, 32], [62, "حسين محمد علي صاحي", 22, 34, 35, 33, 29, 34], [64, "حسین ناظم خضير عبيد", 27, 38, 14, 15, 25, 14], [65, "حكمه ماجد هندال عوفي", 25, 29, 38, 33, 29, 31], [66, "حمد هادي زريت خواف", 22, 28, 20, 28, 21, 32], [67, "حنين حازم ابراهيم صيهود", 28, 29, 22, 28, 23, 32], [68, "حنين حسين عبد الله جوده", 28, 39, 39, 38, 36, 37], [69, "حوراء حسين صباح عيدان", 26, 27, 30, 28, 24, 28], [70, "حوراء سامي مهدي صالح", 27, 35, 38, 29, 28, 37], [71, "حوراء علي بدن غياض", 27, 32, 36, 34, 32, 34], [73, "حوراء علي محسن لازم", 26, 37, 38, 37, 35, 37], [74, "حيدر رياض سمير غدير", 26, 36, 24, 33, 30, 36], [75, "حيدر صباح جمعه عبيد", 25, 28, 20, 30, 23, 25], [77, "حيدر علي كريم غليم", 23, 13, 22, 17, 19, 15], [78, "خديجة لازم جبر عباس", 22, 25, 23, 26, 22, 28], [79, "دنيا عباس عبد الرضا لفتة", 24, 30, 30, 25, 16, 28], [80, "رتاج كاظم محمد قاسم", 22, 25, 26, 27, 17, 24], [81, "رسل جمال شمخي جبر", 27, 25, 35, 34, 22, 36], [82, "رسل عبد الحسين علي مجبل", 22, 26, 23, 19, 22, 25], [83, "رسول عقيل كاظم كريم", 24, 32, 27, 33, 25, 34], [84, "رسول فريح جاسم موسى", 26, 24, 26, 33, 31, 32], [85, "رضا عبد علي درويش جباره", 24, 32, 31, 28, 24, 33], [86, "رقية جبار جميل حميد", 24, 30, 19, 32, 26, 35], [87, "رقيه عبد الكريم عوده حسن", 27, 25, 18, 15, 13, 22], [89, "رقيه عوده جاسم حبش", 27, 34, 30, 30, 27, 31], [90, "رواء حازم عباس علي", 23, 19, 17, 16, 13, 19], [91, "رواء زهير حميد راشد", 25, 25, 27, 32, 24, 29], [92, "روان حسنين خليل رشيد", 25, 22, 24, 28, 18, 26], [93, "روان طلال احمد حسن", 27, 14, 19, 25, 21, 22], [94, "رويده علي جاسم عبود", 28, 32, 33, 33, 24, 37], [95, "رياض عادل حافظ بهيدل", 27, 29, 26, 27, 24, 23], [96, "زمن صدام مارد حسین", 28, 34, 23, 34, 28, 33], [97, "زهراء احمد حسين علي", 25, 24, 18, 21, 24, 18], [98, "زهراء احمد شعلان عبد العباس", 25, 22, 16, 24, 18, 23], [99, "زهراء حازم سامي محسن", 24, 25, 18, 21, 22, 22], [100, "زهراء حامد حسن غصن", 26, 26, 17, 20, 23, 27], [101, "زهراء حمد از عبیل رضیو", 21, 16, 17, 17, 17, 25], [102, "زهراء حمود سدخان حافظ", 24, 19, 23, 30, 20, 25], [103, "زهراء حيدر سلمان مظلوم", 25, 28, 24, 21, 22, 22], [106, "زهراء داوود سلمان خريب", 28, 36, 37, 34, 36, 38], [107, "زهراء دحام طعيمة مسير", 26, 35, 39, 36, 29, 36], [108, "زهراء رائد سعد جبار", 27, 39, 39, 37, 35, 37], [109, "زهراء سعدون شهاب احمد", 23, 35, 33, 29, 26, 32], [110, "زهراء سلمان جاسم داود", 21, 31, 30, 31, 26, 32], [111, "زهراء عبد الحسين حنون فرحان", 24, 28, 26, 21, 25, 28], [112, "زهراء عبد الحسين شنان طارش", 23, 30, 18, 29, 18, 31], [114, "زهراء عبد ثجيل سكر", 21, 28, 26, 24, 22, 29], [115, "زهراء عدي حسن شعيب", 27, 28, 19, 24, 20, 19], [116, "زهراء علي جبار محمد", 27, 26, 28, 21, 23, 27], [117, "زهراء علي خلف داغر", 23, 29, 17, 25, 20, 23], [118, "زهراء فاضل جاسم مشلوش", 21, 34, 31, 37, 25, 29], [119, "زهراء فالح فرج كريم", 27, 30, 33, 29, 31, 29], [120, "زهراء كريم عبد الحسين عبد الله", 27, 28, 31, 24, 22, 27], [121, "زهراء لؤي عبد الحي جمعه", 22, 26, 20, 27, 20, 30], [122, "زهراء مجيد مخيلف زغير", 25, 38, 37, 32, 32, 33], [123, "زهراء محمد رحيم معيدي", 27, 30, 32, 24, 21, 25], [124, "زهراء منشد حاوي منبت", 23, 36, 33, 33, 28, 35], [125, "زهراء مهدي جاسم جابر", 27, 32, 22, 32, 24, 30], [126, "زهراء هاشم عبد الواحد صالح", 28, 36, 35, 33, 31, 33], [127, "زينب احمد راضي محسن", 27, 34, 35, 33, 31, 33], [128, "زينب احمد هاشم فياض", 23, 25, 17, 25, 18, 22], [129, "زينب جاسب مفتن رهین", 25, 27, 26, 25, 22, 29], [130, "زينب جاسم محمد علوان", 28, 28, 24, 22, 13, 20], [131, "زينب جبار عبد الرزاق حسين", 27, 25, 30, 27, 26, 26], [132, "زينب جواد كاظم عباس", 27, 38, 36, 39, 36, 35], [133, "زينب سعيد علي كريم", 27, 33, 29, 35, 24, 36], [134, "زينب صباح حسن مطشر", 22, 26, 19, 17, 21, 21], [135, "زينب عباس نجم عبد الله", 29, 35, 31, 29, 24, 31], [136, "زينب عبد الرحمن عبد الزهرة عبود", 29, 33, 31, 31, 26, 32], [137, "زينب عبد الزهره عبد الكريم علي", 27, 34, 31, 35, 28, 35], [138, "زينب علي موسى حرز", 27, 30, 27, 33, 26, 33], [139, "زينب علي هاشم اجويد", 22, 29, 26, 17, 21, 26], [140, "زينب قاسم شيال حمدان", 28, 36, 34, 35, 29, 33], [141, "زینب هاشم فعل عبد الحسن", 27, 39, 37, 39, 34, 38], [143, "ساره سعد جاسم حسین", 26, 28, 32, 26, 20, 30], [144, "ساره عبد الباري خيبر بخاخ", 26, 16, 27, 27, 22, 28], [145, "سبأ عبد المحسن شفيق بغيل", 22, 30, 37, 31, 26, 32], [146, "سجاد احمد مجید جوني", 23, 23, 27, 27, 19, 27], [147, "سجاد شاكر منخي كاطع", 22, 24, 27, 25, 23, 25], [148, "سجاد كاظم مزعل جبر", 21, 30, 24, 21, 16, 25], [149, "سجاد ماجد جبار مجيد", 22, 20, 23, 21, 16, 25], [151, "سعد حسين تركي عوفان", 24, 26, 22, 25, 21, 23], [152, "سلار علي خلف عطية", 27, 36, 39, 32, 28, 36], [153, "سندس جار الله محمد حسن", 27, 13, 24, 23, 21, 23], [154, "سور علي جعاتي حسن", 28, 30, 30, 21, 26, 33], [155, "سيف الدين اسعد جاسب شنان", 29, 37, 37, 37, 37, 37], [156, "شمس عماد زكي هادي", 24, 30, 29, 25, 22, 32], [157, "شهد حميد جاسم طعان", 27, 38, 40, 39, 38, 39], [158, "شهد فرج علي درب", 27, 29, 25, 22, 21, 24], [159, "شهد محسن عبد الامير نعيم", 26, 34, 33, 35, 33, 33], [160, "شهد محمد حسن جعفر", 27, 33, 33, 36, 28, 35], [161, "شهد محمد كاظم طليع", 27, 30, 31, 24, 21, 32], [162, "صابرين سهيل سهیم محسن", 25, 34, 28, 37, 29, 33], [164, "صبا عبد الزهرة شلاكة عبيد", 27, 33, 29, 34, 15, 32], [165, "ضحى ابراهيم فضيل عنبر", 26, 33, 35, 31, 26, 29], [166, "ضحي ماجد دعير حسناوي", 25, 30, 24, 23, 23, 31], [167, "طفوف صادق جاسم محمد", 27, 33, 34, 33, 28, 34], [168, "طيب شمس الدين عبد الرضا احمد", 26, 29, 30, 29, 25, 28], [169, "طيبة حسن مجيد ناصر", 26, 28, 27, 21, 25, 30], [170, "طيف قاسم جاسم منشد", 28, 25, 12, 25, 23, 29], [171, "عباس علي بريسم عبد", 22, 27, 23, 24, 18, 24], [172, "عذراء عبد الغفار عوده صالح", 24, 28, 28, 32, 23, 29], [173, "عذراء قاسم لازم زاكور", 26, 27, 22, 22, 24, 25], [174, "عقيله محمود عبد الحسن عباس", 25, 28, 30, 33, 25, 27], [175, "علي اسد امين بارود", 27, 30, 28, 27, 26, 27], [176, "علي اسماعيل حسن مهدي", 27, 33, 32, 28, 26, 32], [177, "علي الاكبر قاسم بدر عبد الحسن", 27, 26, 29, 24, 21, 31], [178, "علي باسم محمد احمد", 23, 19, 19, 16, 21, 24], [179, "علي بشير حسن ضيدان", 25, 30, 14, 25, 20, 20], [180, "علي جعفر خالد عبد", 27, 34, 31, 29, 24, 35], [181, "علي جواد كاظم غافل", 26, 31, 36, 27, 21, 32], [182, "علي حسن كاظم عجيد", 26, 28, 27, 27, 17, 25], [183, "علي حميد هاشم جاسم", 24, 30, 37, 32, 26, 30], [184, "علي زاهد علي قصاب", 27, 36, 33, 39, 35, 35], [185, "علي صباح سعيد نعمه", 12, 19, 20, 28, 18, 25], [186, "علي طالب حسين عبيد", 17, 19, 23, 27, 25, 21], [187, "علي فياض حميد ساري", 27, 28, 31, 32, 28, 29], [188, "علي كريم صدام راضي", 22, 30, 10, 21, 19, 23], [189, "علي كريم مسلم بدر", 27, 29, 21, 21, 19, 30], [190, "علي محمد صالح رمح", 21, 12, 21, 26, 17, 27], [191, "علي منوح جابر محسن", 26, 31, 25, 30, 26, 33], [192, "عمار ياسر لعيبي عرمش", 24, 31, 34, 27, 26, 32], [193, "غدير سامي حسين رسن", 25, 36, 36, 36, 32, 33], [194, "غدير ماجد نعيم حاتم", 27, 31, 35, 33, 23, 34], [195, "غدير يحيى رحمه محمد", 28, 39, 36, 35, 28, 35], [196, "غفران عريف رحمه علي", 26, 36, 35, 31, 21, 34], [197, "غفران غالي خارع كريم", 27, 31, 26, 32, 23, 34], [198, "فاطمة الزهراء باسم ماهود حسين", 27, 36, 34, 37, 27, 32], [199, "فاطمة الزهراء فاضل عوده موشر", 27, 28, 33, 16, 25, 31], [200, "فاطمة صدام عباس محمد", 24, 19, 16, 22, 17, 19], [201, "فاطمة ضياء جاسب احمد", 26, 28, 35, 32, 25, 35], [202, "فاطمة عبد الله حسين قاسم", 25, 20, 25, 21, 18, 21], [203, "فاطمة عبد الوهاب حميد عسكر", 27, 19, 19, 16, 19, 21], [204, "فاطمة علي عبد العظيم عبد", 27, 34, 36, 34, 28, 31], [205, "فاطمة كاظم محمد علي حسين", 27, 36, 39, 30, 28, 37], [206, "فاطمة محمد راضي جار الله", 22, 20, 12, 22, 20, 24], [207, "فاطمة محمد يونس سنيد", 26, 29, 29, 23, 25, 31], [208, "فاطمة مظر مانع حسن", 27, 34, 36, 37, 29, 30], [209, "فاطمه بشیر خالد لازم", 20, 16, 26, 23, 15, 25], [210, "فاطمه جبار زبون عليوي", 27, 30, 32, 31, 23, 33], [211, "فاطمه جواد شليو جبر", 29, 33, 34, 32, 25, 34], [212, "فاطمه رياض فاضل غالب", 27, 33, 33, 27, 28, 36], [213, "فاطمه عدي حسن شعيب", 23, 27, 16, 21, 21, 13], [214, "فاطمه غالب سلمان عبد علي", 26, 29, 20, 24, 20, 28], [215, "فاطمه فالح حتيوي حنون", 24, 30, 30, 28, 25, 30], [216, "فاطمه محمد عبد الحسين يونس", 21, 26, 29, 21, 28, 30], [217, "فرح سعدي معلى كافي", 26, 31, 29, 31, 27, 27], [218, "فرقان محمد علي جبر", 24, 30, 28, 24, 21, 33], [219, "فرقد علي خلف احمد", 27, 25, 30, 26, 19, 32], [220, "قريش غانم حسن فياض", 25, 31, 34, 26, 24, 33], [221, "قمر نجاح عبد الله احمد", 26, 26, 19, 13, 20, 26], [222, "كرار حيدر عبد الزهرة عبيد", 20, 20, 19, 24, 17, 31], [223, "كرار رياض فاخر مهوس", 26, 24, 23, 25, 19, 19], [224, "كرار ضياء مهدي صالح", 25, 36, 35, 31, 27, 35], [225, "كرار نزار نعیمه رحیمه", 26, 24, 13, 21, 16, 28], [226, "كرار نظير عريج صيهود", 26, 26, 28, 33, 23, 30], [227, "کرار هاني عجمي عيدان", 22, 25, 25, 27, 19, 30], [228, "كوثر سلام كركان مطلك", 22, 33, 30, 34, 22, 33], [229, "ليث بشار كريم حسان", 24, 21, 25, 27, 24, 21], [230, "مجتبى علي داود سلمان", 27, 23, 21, 20, 17, 24], [231, "مجتبى فيصل رحيم علي", 26, 34, 28, 36, 27, 35], [232, "محمد المهدي صلاح لولو كاووش", 27, 27, 33, 28, 19, 22], [233, "محمد باسم بريس سالم", 26, 20, 35, 26, 24, 26], [234, "محمد باقر بريسم عباس فرج", 22, 17, 20, 22, 20, 22], [235, "محمد بلاسم محمد فهد", 28, 36, 38, 36, 35, 37], [236, "محمد جلیل حسن سالم", 27, 28, 37, 22, 28, 30], [237, "محمد حازم تركي نجم", 23, 31, 26, 17, 19, 22], [238, "محمد رضا کاظم حسن", 27, 31, 30, 30, 22, 26], [239, "محمد سلمان علي عباس", 4, 25, 18, 24, 15, 28], [240, "محمد علي فرج لعيبي غليم", 28, 37, 37, 36, 33, 37], [241, "محمد فاضل محمد عبيد", 28, 13, 18, 16, 17, 25], [242, "محمد مازن عبد الهادي مطشر", 27, 28, 20, 26, 24, 29], [243, "محمد نايف جبر محسن", 26, 28, 20, 29, 25, 28], [244, "مرام دعير عوده فرج", 29, 39, 37, 39, 36, 38], [245, "مرام كاظم خلف هاون", 27, 37, 34, 26, 29, 30], [246, "مرتضى جبار عكباوي نعمة", 21, 24, 19, 25, 21, 26], [247, "مرتضى عباس عبد حويش", 25, 23, 23, 21, 19, 23], [248, "مرسلین قاسم زایر کاظم", 27, 39, 40, 36, 34, 35], [249, "مروه ندوان شعلان عجلان", 21, 30, 21, 33, 23, 31], [250, "مريم خضير حردان خلف", 28, 33, 25, 30, 24, 33], [251, "مریم رزاق خير الله حبيب", 28, 34, 26, 30, 24, 29], [252, "مريم علي احمد خلف", 27, 16, 23, 26, 22, 28], [253, "مريم علي فالح ياسين", 22, 16, 24, 22, 18, 19], [254, "مصطفى احمد فضاله هويس", 27, 29, 37, 35, 30, 32], [255, "مصطفى حسين كريم تويلي", 23, 19, 18, 25, 22, 20], [257, "مصطفى علي ناصر هاشم", 25, 24, 17, 16, 14, 16], [258, "مصطفى محمد جاسم كصاب", 26, 29, 27, 31, 23, 29], [261, "مقتدى سعد خلف زغير", 26, 23, 24, 8, 21, 13], [262, "مقتدى صلاح موحي فضيل", 23, 15, 30, 28, 15, 26], [263, "مقتدى معيبر ماجد خضر", 12, 34, 37, 34, 29, 33], [264, "ملاك حيدر سلمان مهدي", 8, 24, 27, 31, 25, 26], [265, "منتظر عباس زيدان راضي", 26, 12, 22, 23, 29, 30], [266, "منتظر علي حرج صابر", 23, 31, 22, 30, 26, 27], [267, "منصور اركان خلف جالي", 27, 27, 20, 26, 22, 25], [268, "مها سعدون فهد داود", 25, 30, 21, 31, 20, 30], [269, "مهدي حسن ازيارة اشغيت", 24, 12, 26, 25, 16, 26], [270, "مهدي محسن صابر مهدي", 27, 27, 32, 33, 33, 32], [271, "مؤمل عبد الحي ياسر تعيبان", 28, 34, 27, 32, 27, 35], [272, "مينا رعد خزعل عبيره", 27, 26, 27, 25, 26, 37], [273, "ميناء فاضل سكر حسان", 21, 32, 27, 33, 26, 28], [276, "نجم عبد الله غاجي جدي", 27, 28, 31, 26, 21, 32], [277, "ندى واثق عبد النبي نعمة", 27, 30, 22, 28, 24, 27], [278, "نرجس رياض صالح كاظم", 22, 31, 22, 33, 23, 28], [279, "نور الزهراء جمعة كريم درجال", 26, 29, 32, 30, 25, 31], [280, "نور الزهراء مهدي مجبل سليم", 13, 33, 36, 34, 26, 36], [282, "نور الهدى علي غازي جميل", 25, 28, 21, 30, 24, 35], [283, "نور الهدى عماد راضي عودة", 27, 29, 31, 27, 24, 33], [284, "نور الهدى غيث جاسب جلوب", 29, 29, 20, 29, 22, 30], [286, "نور رعد فلحي حسين", 18, 26, 25, 24, 16, 28], [287, "هاجر مشرق محمد عليوي", 23, 27, 22, 21, 21, 27], [288, "هاني باسم عوده وريوش", 24, 32, 24, 25, 20, 27], [289, "هبة حسين علي كاظم", 26, 36, 36, 30, 26, 35], [290, "هبه عبد الرزاق عبد محيسن", 23, 30, 27, 32, 25, 29], [291, "هدى علي عبد الكريم عبد علي", 26, 14, 25, 26, 23, 30], [293, "وائل حامد جاسب سلمان", 29, 33, 37, 35, 35, 36], [294, "وسام فراس صلال شنيور", 20, 23, 23, 20, 28, 24], [295, "وسن حسن عبد الحسن جاسم", 26, 22, 15, 13, 15, 24], [296, "ولاء حيدر عبد الزهرة عبد الكريم", 25, 36, 35, 34, 28, 35], [297, "ولاء طارق فرحان سلمان", 27, 29, 29, 28, 25, 28], [298, "يمامه ریاض نافل موله", 24, 33, 35, 33, 22, 31], [299, "احمد جبار خنجر وادي", 26, 23, 24, 21, 13, 19], [300, "احمد عقیل کاظم حسن", 27, 14, 27, 24, 17, 19], [301, "احمد كريم حمود منحوش", 11, 22, 22, 21, 17, 22], [302, "افنان نزار کامل عبود", 28, 31, 23, 32, 20, 27], [303, "الحسن احمد جمعه جبر", 27, 29, 26, 28, 18, 23], [304, "ام البنين عادل علي انتيشون", 25, 31, 27, 32, 32, 28], [305, "ام البنين مؤيد لعيبي مشجل", 23, 19, 27, 27, 16, 30], [306, "امجد عبد الرزاق عبد الحسن دنبوس", 28, 35, 32, 31, 29, 35], [307, "اية ماجد حميد مجيد", 23, 20, 25, 24, 18, 27], [308, "أخلاص محيسن فعل ناصر", 22, 28, 24, 28, 25, 30], [309, "بشری جعفر قحطان علوان", 22, 23, 21, 17, 14, 19], [310, "بنين زامل محمد كاطع", 24, 26, 24, 29, 18, 29], [311, "بنين ماجد صدام مجذاب", 27, 40, 39, 37, 36, 40], [312, "تبارك نجاح هادي جبر", 27, 20, 25, 19, 20, 23], [314, "حبيب كامل جلوب زغير", 28, 26, 23, 24, 25, 19], [315, "حسن ماضي صولاغ خلف", 22, 26, 20, 20, 13, 25], [316, "حسين حميد شفيف صخر", 27, 26, 31, 27, 24, 28], [317, "حسين رياض فاخر مهوس", 26, 17, 23, 19, 22, 24], [318, "حسين عبد الله شغاتي عبد", 26, 32, 34, 28, 31, 35], [319, "حسين علي حميد موسى", 23, 20, 24, 19, 17, 26], [320, "حسين علي عبعوب حسين", 23, 29, 22, 21, 19, 32], [321, "حوراء علي خلف زبون", 21, 23, 16, 27, 18, 18], [322, "حيدر جليل صيهود عباس", 11, 23, 17, 30, 28, 26], [324, "خالد محمد فاضل جاسم", 27, 31, 23, 30, 28, 35], [325, "خدیجه جاسم جلوب جبر", 27, 30, 23, 29, 19, 28], [326, "دلال جبار تجيل زغير", 22, 29, 28, 33, 25, 32], [327, "رسل عبد خلف موسى", 5, 29, 17, 25, 19, 21], [328, "رسول کاظم میش عبید", 25, 33, 28, 25, 23, 33], [329, "روان رائد صبري عبد", 25, 26, 25, 24, 20, 25], [331, "زهراء حسين حلو رسن", 24, 32, 19, 19, 28, 34], [332, "زهراء علي رحيم ذويب", 27, 19, 21, 27, 22, 23], [333, "زهراء محمد خلف جبار", 26, 27, 21, 26, 22, 24], [334, "زهراء منذر كاظم عاجل", 5, 29, 12, 22, 22, 26], [336, "زينب رعد قاسم ناصح", 22, 30, 17, 26, 19, 24], [337, "زينب عداد عوان رشك", 27, 34, 34, 36, 32, 31], [338, "زينب علي عبد الحسين محمد", 25, 30, 30, 32, 24, 31], [339, "زينب فالح حسن ماهر", 22, 25, 21, 24, 14, 29], [340, "سارة حسن جبر صابط", 27, 27, 14, 17, 14, 15], [341, "سجاد بدر عباس محمد", 28, 27, 29, 24, 24, 21], [342, "سجاد مزبان لازم درباش", 25, 27, 14, 22, 18, 18], [343, "سجى عبد الكريم عبد محمد", 25, 30, 26, 24, 15, 23], [344, "سرور شاكر حميد عاصي", 20, 22, 23, 21, 20, 25], [345, "سلام عوفي عامر بديوي", 27, 35, 32, 30, 25, 32], [347, "شهد كريم فيصل عياده", 27, 32, 24, 29, 23, 31], [349, "صابرين علي محسن وادي", 24, 30, 29, 34, 25, 23], [350, "ضحى ثائر صبار فاضل", 24, 29, 21, 31, 26, 32], [351, "ضياء سليم حسين عباس", 27, 32, 32, 31, 25, 29], [352, "طيبة علوان فرج عتبي", 27, 31, 33, 30, 30, 31], [353, "عباس فوزي خضير محمد", 24, 32, 16, 25, 19, 28], [354, "عبد الله صبيح منور عاشور", 19, 31, 20, 20, 11, 17], [355, "علاء حسن جمعة عبد الله", 22, 36, 31, 34, 27, 33], [357, "علي ريسان عيسى عبد", 27, 29, 19, 30, 23, 25], [359, "علي عبد السادة تجيل محسن", 25, 33, 29, 31, 25, 32], [360, "علي محمود عيسى معيدي", 23, 30, 18, 24, 15, 20], [361, "عماد اسعد محمد حمود", 24, 28, 32, 30, 25, 32], [363, "فاطمة رياض ساجت نصار", 24, 30, 16, 22, 20, 27], [364, "فلاح عباس لازم سیلان", 25, 33, 25, 30, 23, 26], [365, "كاظم عبد الله فاخر حنون", 5, 18, 18, 25, 24, 25], [367, "كرار حيدر لفته نزال", 23, 30, 20, 28, 23, 28], [368, "كرار محمد عبد الرضا جاسم", 23, 24, 31, 30, 24, 30], [369, "كوثر قاسم وحید هاشم", 24, 32, 21, 31, 29, 32], [370, "مجتبى علي عبد الحسن علي", 24, 18, 26, 29, 18, 20], [371, "محسن عوفي عبيد سويد", 24, 33, 22, 30, 17, 25], [372, "محمد جبار حسن عبد الله", 26, 26, 21, 26, 22, 27], [373, "محمد جليل خزعل ناصح", 21, 29, 24, 20, 18, 26], [374, "محمد رحم عبيد هدابي", 22, 33, 29, 28, 24, 30], [375, "محمد رعد سعيد عيدان", 24, 20, 28, 25, 19, 22], [376, "محمد عدنان رحيم مخرب", 22, 26, 29, 28, 18, 29], [377, "محمد علاء عبد الحسن محمد", 22, 35, 32, 31, 29, 30], [378, "محمد نجم عبد الرضا شرهان", 27, 28, 26, 27, 19, 30], [379, "مرتضى جمعة زاجي كبر", 24, 31, 28, 30, 19, 25], [380, "مرتضى حسين عبد السادة تجيل", 25, 32, 30, 28, 24, 30], [381, "مريم قاسم حليم وسخ", 27, 35, 36, 31, 29, 34], [382, "مساجد رحیم نعمه سابط", 21, 21, 22, 23, 20, 24], [383, "مصطفى عبد الامير لفته خلف", 24, 35, 29, 32, 28, 32], [384, "مقتدى الصدر عباس جعفر ناصر", 24, 27, 26, 26, 18, 22], [385, "مقتدى كاظم الياس خداداد", 22, 33, 27, 24, 24, 20], [386, "مقتدى محمد حسن حسین", 18, 24, 29, 20, 17, 16], [387, "ملاك عمر حسين عبد علي", 14, 29, 29, 31, 27, 30], [388, "منار محسن حمود کاظم", 25, 26, 33, 27, 18, 27], [389, "منتظر عبد السادة عداي عبيد", 25, 33, 28, 28, 21, 27], [390, "منتظر ياسين احمد سلمان", 27, 23, 23, 32, 17, 25], [391, "منتهى كريم شعين كعيد", 27, 30, 21, 29, 26, 24], [392, "نور الهدى قاسم حليم وسخ", 26, 35, 37, 37, 30, 36], [393, "هدى صالح منخي جبر", 27, 26, 26, 29, 18, 25], [394, "هدى عبد الرسول رسن منور", 26, 35, 34, 31, 25, 34], [395, "يعقوب عباس حسن خميس", 27, 28, 22, 27, 27, 27]
+        ];
+
+        // Object transformation
+        const students = rawData.map(s => ({
+            id: s[0],
+            name: s[1],
+            grades: s.slice(2, 8).map(Number),
+            total: s.slice(2, 8).reduce((a, b) => a + parseInt(b), 0)
+        }));
+
+        const subjects = ["Ethics", "Internal", "Pain Med", "ICU", "Devices", "Anesthesia"];
+        const maxScores = [30, 40, 40, 40, 40, 40];
+
+        // --- 2. CALCULATIONS ---
+        const avgTotal = students.reduce((acc, s) => acc + s.total, 0) / students.length;
+        const maxTotal = Math.max(...students.map(s => s.total));
+        const topStudent = students.find(s => s.total === maxTotal);
+        const lowCount = students.filter(s => s.total < 115).length;
+
+        // Render Stats
+        document.getElementById('statCount').innerText = students.length;
+        document.getElementById('statMax').innerText = maxTotal;
+        document.getElementById('statTopStudent').innerText = topStudent.name;
+        document.getElementById('statAvg').innerText = avgTotal.toFixed(1);
+        document.getElementById('statLow').innerText = lowCount;
+
+        // --- 3. CHARTS ---
+        // Global Style
+        Chart.defaults.color = 'rgba(255,255,255,0.7)';
+        Chart.defaults.font.family = 'Tajawal';
+        Chart.defaults.scale.grid.color = 'rgba(255,255,255,0.05)';
+
+        // Bar Chart
+        const subjectAvgs = subjects.map((_, i) => students.reduce((a, s) => a + s.grades[i], 0) / students.length);
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: subjects,
+                datasets: [{
+                    data: subjectAvgs,
+                    backgroundColor: 'rgba(6, 182, 212, 0.5)',
+                    borderColor: '#06b6d4',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 40 }
+                }
+            }
+        });
+
+        // Doughnut Chart
+        const levels = [0, 0, 0, 0];
+        students.forEach(s => {
+            if(s.total >= 200) levels[0]++;
+            else if(s.total >= 180) levels[1]++;
+            else if(s.total >= 150) levels[2]++;
+            else levels[3]++;
+        });
+
+        const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
+        new Chart(ctxDoughnut, {
+            type: 'doughnut',
+            data: {
+                labels: ['Excellent', 'Very Good', 'Good', 'Weak'],
+                datasets: [{
+                    data: levels,
+                    backgroundColor: ['#10b981', '#3b82f6', '#f59e0b', '#f43f5e'],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                cutout: '70%',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // --- 4. TABLE RENDERER ---
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            data.forEach((student, index) => {
+                const tr = document.createElement('tr');
+                tr.className = "cursor-pointer group";
+                tr.onclick = () => openModal(student);
+                
+                let gradeCells = student.grades.map((g, i) => {
+                    let classes = "";
+                    if(g === maxScores[i]) classes = "grade-perfect";
+                    if(g < maxScores[i]/2) classes = "grade-danger";
+                    return `<td class="px-4 py-4 text-center ${classes}">${g}</td>`;
+                }).join('');
+
+                tr.innerHTML = `
+                    <td class="px-6 py-4 font-mono text-cyan-500/50 group-hover:text-cyan-400">#${student.id}</td>
+                    <td class="px-6 py-4 font-bold text-white group-hover:scale-105 transition-transform origin-right">${student.name}</td>
+                    ${gradeCells}
+                    <td class="px-6 py-4 text-center text-white font-black bg-white/5 border-l border-white/5 group-hover:bg-cyan-500/20 transition-colors">${student.total}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        renderTable(students);
+
+        // --- 5. INTERACTION LOGIC ---
+        function filterTable() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            renderTable(students.filter(s => s.name.includes(term) || s.id.toString().includes(term)));
+        }
+
+        function sortData(key) {
+            let sorted = [...students];
+            if(key === 'total') sorted.sort((a,b) => b.total - a.total);
+            if(key === 'name') sorted.sort((a,b) => a.name.localeCompare(b.name, 'ar'));
+            renderTable(sorted);
+        }
+
+        // --- 6. MODAL SYSTEM ---
+        let radarInstance = null;
+
+        function openModal(student) {
+            const overlay = document.getElementById('modalOverlay');
+            const content = document.getElementById('modalContent');
+            
+            // Hydrate Data
+            document.getElementById('modalName').innerText = student.name;
+            document.getElementById('modalID').innerText = `ID: ${student.id}`;
+            document.getElementById('modalTotal').innerText = student.total;
+            document.getElementById('modalInitials').innerText = student.name.split(' ').slice(0,2).map(n=>n[0]).join('');
+            
+            // Rank
+            const rank = [...students].sort((a,b) => b.total - a.total).findIndex(s => s.id === student.id) + 1;
+            document.getElementById('modalRank').innerText = `#${rank}`;
+
+            // Grade Grids
+            const grid = document.getElementById('modalGrades');
+            grid.innerHTML = '';
+            student.grades.forEach((g, i) => {
+                const pct = (g / maxScores[i]) * 100;
+                let color = "bg-cyan-500";
+                if(pct < 50) color = "bg-rose-500";
+                else if(pct > 90) color = "bg-green-400";
+                
+                grid.innerHTML += `
+                    <div class="bg-black/30 p-3 rounded-lg border border-white/10">
+                        <div class="flex justify-between text-xs text-gray-400 mb-1">
+                            <span>${subjects[i]}</span>
+                            <span>Max: ${maxScores[i]}</span>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <span class="text-xl font-bold text-white">${g}</span>
+                            <div class="h-1.5 w-16 bg-gray-700 rounded-full mb-1 overflow-hidden">
+                                <div class="${color} h-full" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Radar Chart
+            if(radarInstance) radarInstance.destroy();
+            radarInstance = new Chart(document.getElementById('radarChart'), {
+                type: 'radar',
+                data: {
+                    labels: subjects,
+                    datasets: [{
+                        label: 'Student',
+                        data: student.grades,
+                        borderColor: '#06b6d4',
+                        backgroundColor: 'rgba(6, 182, 212, 0.2)',
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#06b6d4'
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255,255,255,0.1)' },
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            pointLabels: { color: 'rgba(255,255,255,0.7)', font: { size: 10 } },
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Animation
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                content.classList.remove('scale-90');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modalOverlay');
+            const content = document.getElementById('modalContent');
+            
+            overlay.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-90');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+        }
+
+        // Initialize Tilt
+        VanillaTilt.init(document.querySelectorAll("[data-tilt]"));
+    </script>
+</body>
+</html>
